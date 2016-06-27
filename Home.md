@@ -1,9 +1,13 @@
 Welcome to the term-notify wiki!
 
+If you are like me. Who loves the power of Linux and Windows' aesthetics. ( Especially the notification ribbon ). This is an app made just for sending notifications from your linux machine to your windows device! ( actually, it is just a POST request for sending notifacitons )
+
+It uses the Windows Notification Services. So it is both low footprint & battery-friendly.
+
 ### How to use
 term-notify is a minimalistic notification utils that creates toast notifications.
 
-To use it simply click the gear button and click `New channel`
+To use it right-click any channel under the service tab. The click `New channel`
 
 ![Registering a new channel](http://tgckpg.github.io/term-notify/actions.png)
 
@@ -11,11 +15,11 @@ If successful, you'll immediately receive a toast notification implying a channe
 
 ![Registration Success Notifaction](http://tgckpg.github.io/term-notify/notification.png)
 
-If you are familiar with UNIX-like environment. There is a curl `Hello world` sample on each channel item.
+Once a channel is successfully registered, go to the channels tab. You can right-click to copy sample code to send notifications.
 
-![Channel Iteml](http://tgckpg.github.io/term-notify/channel item.png)
+![Channel Item](http://tgckpg.github.io/term-notify/channel item.png)
 
-Right-click copy this and paste it to your terminal. You can send notifications with the following parameters:
+There is a curl `Hello world` sample on each channel item. Try copy and paste it to your terminal. You can send notifications with the following parameters:
 ```
 id // Your channel id, should be kept only to yourself
 action = deliver // The action to tell the server what to do, use "deliver" to send a notification
@@ -32,5 +36,19 @@ xml = // your xml content
 
 The format of the xml can be found [here](https://msdn.microsoft.com/en-us/library/windows/apps/hh761494.aspx)
 
-### Creating your own notification server
-See [term-notify-server](https://github.com/tgckpg/term-notify-server)
+### Adding Services
+![new service](http://tgckpg.github.io/term-notify/new service.png)
+To add a Service provider. Click on the gear button, then click `Add Service`
+
+![new service](http://tgckpg.github.io/term-notify/new service dialog.png)
+
+* Name - the name of this serivce, must be unique
+* Uri - The Uri is the ServiceUri for sending notification messages & registering channels.
+* Param - additional parameters to be sent with each request ( POST ), please ends your string with `&`. e.g. "username=penguin&"
+
+### Create your own service provide
+See the server side project [term-notify-server](https://github.com/tgckpg/term-notify-server)
+
+### Support this project
+Feel free to file pull request anytime. If it is good I'll merge ASAP!  
+Remember, keep your code clean;)
