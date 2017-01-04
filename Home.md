@@ -34,6 +34,32 @@ action = deliver
 xml = // your xml content
 ```
 
+Here is a sample bash function I used to send Xml-based notifications:
+```bash
+# notify <title> <message>
+function notify {
+
+    # Registered receipient
+    RCPT="ffffffff-ffff-ffff-ffff-ffffffffffff"
+
+    # Custom message with avatar
+    TOAST=$( echo "
+<toast>
+    <visual>
+        <binding template=\"ToastImageAndText02\">
+            <image id=\"1\" src=\"https://file.astropenguin.net/blog/avatars/penguin.png\" alt=\"image1\"/>
+            <text id=\"1\">$1</text>
+            <text id=\"2\">$2</text>
+        </binding>
+    </visual>
+</toast>
+" | perl -pe 's/([^a-zA-Z0-9_.!~*()'\''-])/sprintf("%%%02X", ord($1))/ge' )
+
+    # Go!
+    curl https://notify.astropenguin.net/ --data "id=$RCPT&action=deliver&xml=$TOAST"
+}
+```
+
 The format of the xml can be found [here](https://msdn.microsoft.com/en-us/library/windows/apps/hh761494.aspx)
 
 ### Adding Services
