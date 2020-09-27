@@ -17,7 +17,7 @@ If successful, you'll immediately receive a toast notification implying a channe
 
 Once a channel is successfully registered, go to the channels tab. You can right-click to copy sample code to send notifications.
 
-![Channel Item](http://tgckpg.github.io/term-notify/channel item.png)
+![Channel Item](http://tgckpg.github.io/term-notify/channel%20item.png)
 
 There is a curl `Hello world` sample on each channel item. Try copy and paste it to your terminal. You can send notifications with the following parameters:
 ```
@@ -63,10 +63,11 @@ function notify {
 The format of the xml can be found [here](https://msdn.microsoft.com/en-us/library/windows/apps/hh761494.aspx)
 
 ### Adding Services
-![new service](http://tgckpg.github.io/term-notify/new service.png)
+![new service](http://tgckpg.github.io/term-notify/new%20service.png)
+
 To add a Service provider. Click on the gear button, then click `Add Service`
 
-![new service](http://tgckpg.github.io/term-notify/new service dialog.png)
+![new service](http://tgckpg.github.io/term-notify/new%20service%20dialog.png)
 
 * Name - the name of this serivce, must be unique
 * Uri - The Uri is the ServiceUri for sending notification messages & registering channels.
